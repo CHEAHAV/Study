@@ -1,0 +1,80 @@
+from fastapi import FastAPI, Depends, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy.orm import Session
+from typing import List
+
+import models
+import schemas
+from database import engine, get_db
+
+# Create tables automatically on startup
+models.Base.metadata.create_all(bind=engine)
+
+app = FastAPI(title="Todo API", version="1.0.0")
+
+# Allow Nuxt frontend to call the API
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+# ── GET all todos ──────────────────────────────────────────────
+@app.get("/todos", response_model=List[schemas.TodoResponse])
+def get_todos(db: Session = Depends(get_db)):
+    return db.query(models.Todo).order_by(models.Todo.created_at.desc()).all()
+
+
+# ── GET single todo ────────────────────────────────────────────
+@app.get("/todos/{todo_id}", response_model=schemas.TodoResponse)
+def get_todo(todo_id: int, db: Session = Depends(get_db)):
+    todo = db.query(models.Todo).filter(models.Todo.id == todo_id).first()
+    if not todo:
+        raise HTTPException(status_code=404, detail="Todo not found")
+    return todo
+
+
+# ── CREATE todo ────────────────────────────────────────────────
+@app.post("/todos", response_model=schemas.TodoResponse, status_code=201)
+def create_todo(todo: schemas.TodoCreate, db: Session = Depends(get_db)):
+    db_todo = models.Todo(**todo.model_dump())
+    db.add(db_todo)
+    db.commit()
+    db.refresh(db_todo)
+    return db_todo
+
+
+# ── UPDATE todo ────────────────────────────────────────────────
+@app.patch("/todos/{todo_id}", response_model=schemas.TodoResponse)
+def update_todo(todo_id: int, todo: schemas.TodoUpdate, db: Session = Depends(get_db)):
+    db_todo = db.query(models.Todo).filter(models.Todo.id == todo_id).first()
+    if not db_todo:
+        raise HTTPException(status_code=404, detail="Todo not found")
+
+    update_data = todo.model_dump(exclude_unset=True)
+    for key, value in update_data.items():
+        setattr(db_todo, key, value)
+
+    db.commit()
+    db.refresh(db_todo)
+    return db_todo
+
+
+# ── DELETE todo ────────────────────────────────────────────────
+@app.delete("/todos/{todo_id}", status_code=204)
+def delete_todo(todo_id: int, db: Session = Depends(get_db)):
+    db_todo = db.query(models.Todo).filter(models.Todo.id == todo_id).first()
+    if not db_todo:
+        raise HTTPException(status_code=404, detail="Todo not found")
+    db.delete(db_todo)
+    db.commit()
+
+
+# ── DELETE all completed ───────────────────────────────────────
+@app.delete("/todos/completed/clear", status_code=204)
+def clear_completed(db: Session = Depends(get_db)):
+    db.query(models.Todo).filter(models.Todo.completed == True).delete()
+    db.commit()

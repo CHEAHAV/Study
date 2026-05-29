@@ -1,0 +1,18 @@
+@extends('layouts.app')
+@section('title', 'All Posts')
+@section('content')
+<h2>Lara S2 Post</h2>
+<table class="table table-striped">
+    <tr>
+        <th>Title</th>
+        <th>Content</th>
+    </tr>
+    @foreach ($posts as $post )
+    
+    <tr>
+        <td>{{$post -> title}}</td>
+        <td>{{$post -> body}}</td>
+    </tr>
+    @endforeach
+</table>
+@endsection

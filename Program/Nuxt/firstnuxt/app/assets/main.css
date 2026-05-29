@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@100..900&display=swap');
+/* app/assets/main.css */
+body {
+    font-family: 'Noto Sans Khmer', sans-serif;
+    /* កំណត់ Font ខ្មែរទូទាំងស្បែក web */
+    background-color: #f8f9fa;
+    margin: 0;
+    padding: 0;
+}
+
+/* បង្កើត Class រួមមួយសម្រាប់ហៅប្រើ */
+.global-card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* កន្លែងសម្រាប់លម្អ CSS លើទំព័រនេះ */
+.contact-page {
+    padding: 20px;
+    
+}
+
+h1 {
+    color: #00dc82;
+    /* ពណ៌បៃតងរបស់ Nuxt */
+}
+
+a {
+    display: inline-block;
+    margin-top: 15px;
+    color: blue;
+    /* ✅ កែទៅជាពណ៌ខៀវតាមដែលបងប្អូនចង់បាន និងបញ្ចប់ដោយ ";" */
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+    color: #00dc82;
+    /* ពេលដាក់ Mouse ពីលើ ឲ្យដូរជាពណ៌បៃតង */
+}
+
+/* a {
+  display: inline-block;
+  margin-top: 15px;
+  color: #35495e !important; /* ✅ ថែមពាក្យនេះដើម្បីបង្ខំឱ្យឈ្នះ CSS ផ្សេងៗទាំងអស់ 
+  text-decoration: none;
+  font-weight: bold;
+}
+a:hover {
+  text-decoration: underline;
+} */
+.about-page {
+    padding: 20px;
+    
+}
+
+h1 {
+    color: #00dc82;
+}
+
+.site-header {
+    background-color: #35495e;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+
+.nav-links a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+}
+
+.site-content {
+    padding: 40px 20px;
+    min-height: 60vh;
+    /* ឱ្យផ្នែកកណ្តាលមានកម្ពស់ធំល្មម */
+}
+
+.site-footer {
+    background-color: #222;
+    color: #aaa;
+    text-align: center;
+    padding: 20px;
+}

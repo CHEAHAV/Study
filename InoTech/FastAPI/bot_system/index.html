@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart QR System</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: white; padding: 40px; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); text-align: center; max-width: 400px; width: 100%; }
+        h2 { color: #1c1e21; margin-bottom: 20px; }
+        #qr-frame { border: 2px solid #e4e6eb; padding: 10px; border-radius: 10px; margin-bottom: 20px; display: inline-block; }
+        #progress-bg { width: 100%; height: 8px; background: #e4e6eb; border-radius: 4px; position: relative; overflow: hidden; }
+        #progress-fill { height: 100%; width: 100%; background: #0084ff; transition: width 1s linear; }
+        .footer { margin-top: 15px; font-size: 14px; color: #606770; }
+        .btn { padding: 10px 20px; margin: 5px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        .btn-again { background: #42b72a; color: white; }
+        .btn-end { background: #fa3e3e; color: white; }
+    </style>
+</head>
+<body>
+    <div class="card" id="display-card">
+        <h2>Customer Login</h2>
+        <div id="qr-frame">
+            <img id="qr-code" src="/generate-qr" alt="QR Code" width="250">
+        </div>
+        <div id="progress-bg">
+            <div id="progress-fill"></div>
+        </div>
+        <div class="footer">
+            Refreshing in: <span id="timer">90</span> seconds
+        </div>
+    </div>
+
+    <script>
+        let timeLeft = 90;
+        const timerText = document.getElementById('timer');
+        const progressFill = document.getElementById('progress-fill');
+        const card = document.getElementById('display-card');
+
+        const interval = setInterval(() => {
+            timeLeft--;
+            timerText.innerText = timeLeft;
+            progressFill.style.width = (timeLeft / 90 * 100) + "%";
+
+            if (timeLeft <= 0) {
+                clearInterval(interval);
+                card.innerHTML = `
+                    <h2 style="color:#fa3e3e">QR Expired</h2>
+                    <p>The time limit was reached.</p>
+                    <button class="btn btn-again" onclick="location.reload()">Refresh Again</button>
+                    <button class="btn btn-end" onclick="window.close()">Close Session</button>
+                `;
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

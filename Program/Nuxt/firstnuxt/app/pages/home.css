@@ -1,0 +1,25 @@
+.home-page {
+  padding: 30px;
+  text-align: center;
+}
+h1 {
+  color: #00dc82; /* ពណ៌បៃតងរបស់ Nuxt */
+  margin-bottom: 10px;
+}
+p {
+  color: #666;
+  font-size: 1.1rem;
+}
+.navigation {
+  margin-top: 25px;
+}
+.navigation a {
+  color: blue;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 0 10px;
+}
+.navigation a:hover {
+  color: #00dc82;
+  text-decoration: underline;
+}

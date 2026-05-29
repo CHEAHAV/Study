@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script>
+</script>
+</head>
+<body>
+
+<p id="test">This is some <b>bold</b> text in a paragraph.</p>
+
+<button id="btn1">Show Text</button>
+<button id="btn2">Show HTML</button>
+
+<p>Name : <input type="text" id="text" placeholder="Enter my name"></p>
+<button id="btnshow">Show value</button>
+
+<p><a href="https://www.w3schools.com" id="w3s">W3Schools.com</a></p>
+
+<button id="btnhref">Show href Value</button>
+
+</body>
+
+<script>
+    $(document).ready(function(){
+        $("#btn1").click(function(){
+            alert("Text : " + $("#test").text())
+        });
+        $("#btn2").click(function(){
+            alert("HTML : " + $("#test").html())
+        });
+        $("#btnshow").click(function(){
+            alert("My name is : " + $("#text").val())
+        })
+        $("#btnhref").click(function(){
+            alert("Href : " + $("#w3s").attr("href"))
+        })
+    })
+</script>
+</html>
+

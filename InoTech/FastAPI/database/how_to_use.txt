@@ -1,0 +1,11 @@
+instll env :
+py -m venv env
+
+activate env : 
+source env/Scripts/activate
+
+install pip : 
+py -m pip install --upgrade pip
+
+install requirements in requiremets.txt : 
+pip install -r requirements.txt

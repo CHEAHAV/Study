@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script>
+    </script>
+</head>
+
+<body>
+
+    <div id="div1" style="height:100px;width:300px;border:1px solid black;background-color:yellow;">
+
+        This is some text in the div.
+        <p>This is a paragraph in the div.</p>
+        <p>This is another paragraph in the div.</p>
+
+    </div>
+    <br>
+
+    <button id="btnremove">Remove div element</button><br><br>
+    <button id="btnhide">Hide div element</button>
+    <button id="btnshow">Show div element</button><br><br>
+    <button id="btnempty">Empty div element</button>
+
+</body>
+<script>
+    $(document).ready(function () {
+        $("#btnremove").click(function () {
+            $("#div1").remove(); // can't show when remove
+        });
+        $("#btnhide").click(function () {
+            $("#div1").hide(); // can show when hide
+        });
+        $("#btnshow").click(function () {
+            $("#div1").show();
+        });
+        $("#btnempty").click(function(){
+            $("#div1").empty() // when click it will empty text
+        })
+    })
+</script>
+
+</html>

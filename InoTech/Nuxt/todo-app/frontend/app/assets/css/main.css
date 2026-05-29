@@ -1,0 +1,22 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0f0f0f; --surface: #1a1a1a; --surface-2: #242424;
+  --border: #2e2e2e; --accent: #c8f135; --accent-dim: rgba(200, 241, 53, 0.12);
+  --text: #f0f0f0; --text-muted: #888; --text-faint: #444;
+  --red: #ff5c5c; --radius: 12px;
+  --font-display: 'Syne', sans-serif; --font-body: 'DM Sans', sans-serif;
+}
+
+html, body {
+  background-color: var(--bg); color: var(--text);
+  font-family: var(--font-body); font-size: 16px;
+  line-height: 1.6; min-height: 100vh; -webkit-font-smoothing: antialiased;
+}
+
+button { font-family: var(--font-body); cursor: pointer; border: none; background: none; }
+input, textarea { font-family: var(--font-body); outline: none; }
+::selection { background: var(--accent); color: #000; }
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }

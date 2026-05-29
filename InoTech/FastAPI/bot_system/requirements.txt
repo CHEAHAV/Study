@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+qrcode[pil]
+python-telegram-bot
+httpx
+psycopg2-binary
+python-dotenv
+python-multipart

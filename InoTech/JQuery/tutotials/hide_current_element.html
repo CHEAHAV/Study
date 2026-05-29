@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <title>Hide current element</title>
+</head>
+<body>
+    <h2>This is a heading</h2>
+    <h6>This is a paragraph</h6>
+    <p>This is an orther paragraph</p>
+    <button>Click Me</button>
+</body>
+<script>
+    $("document").ready(function(){
+        $("button").click(function(){
+            $(this).hide()
+        })
+    })
+</script>
+
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teacher Dashboard</title>
+</head>
+<body>
+    <h1>Welcome, {{ teacher.name }}</h1>
+    {% if teacher.profile_picture %}
+        <img src="/{{ teacher.profile_picture }}" alt="Profile Picture" width="100">
+    {% endif %}
+    <form action="/upload_profile" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="user_type" value="teacher">
+        <input type="hidden" name="user_id" value="{{ teacher.id }}">
+        <label>Update Profile Picture: <input type="file" name="profile_picture"></label><br>
+        <button type="submit">Upload</button>
+    </form>
+    <h2>Your Students</h2>
+    <ul>
+        {% for student in students %}
+            <li>
+                {{ student.name }} (Age: {{ student.age }}) - Gmail: {{ student.gmail }} - Address: {{ student.address }}
+                {% if student.profile_picture %}
+                    <img src="/{{ student.profile_picture }}" alt="Student Profile" width="50">
+                {% endif %}
+                <form action="/student/update" method="post" enctype="multipart/form-data">
+                    <input type="hidden" name="student_id" value="{{ student.id }}">
+                    <label>Name: <input type="text" name="name" value="{{ student.name }}"></label>
+                    <label>Age: <input type="number" name="age" value="{{ student.age }}"></label>
+                    <label>Gmail: <input type="email" name="gmail" value="{{ student.gmail }}"></label>
+                    <label>Password: <input type="password" name="password" placeholder="Leave blank to keep current"></label>
+                    <label>Address: <input type="text" name="address" value="{{ student.address }}"></label>
+                    <label>Profile Picture: <input type="file" name="profile_picture"></label>
+                    <button type="submit">Update Student</button>
+                </form>
+                <form action="/student/delete" method="post">
+                    <input type="hidden" name="student_id" value="{{ student.id }}">
+                    <button type="submit">Delete Student</button>
+                </form>
+                <h3>Scores for {{ student.name }}</h3>
+                <ul>
+                    {% for score in student.scores %}
+                        <li>
+                            {{ score.subject }}: {{ score.value }}
+                            <form action="/score/update" method="post">
+                                <input type="hidden" name="score_id" value="{{ score.id }}">
+                                <label>Subject: <input type="text" name="subject" value="{{ score.subject }}"></label>
+                                <label>Value: <input type="number" name="value" value="{{ score.value }}"></label>
+                                <button type="submit">Update Score</button>
+                            </form>
+                            <form action="/score/delete" method="post">
+                                <input type="hidden" name="score_id" value="{{ score.id }}">
+                                <button type="submit">Delete Score</button>
+                            </form>
+                        </li>
+                    {% endfor %}
+                </ul>
+                <form action="/score/create" method="post">
+                    <input type="hidden" name="student_id" value="{{ student.id }}">
+                    <label>Subject: <input type="text" name="subject" placeholder="khmer or math"></label>
+                    <label>Value: <input type="number" name="value"></label>
+                    <button type="submit">Add Score</button>
+                </form>
+            </li>
+        {% endfor %}
+    </ul>
+    <a href="/logout">Logout</a>
+</body>
+</html>

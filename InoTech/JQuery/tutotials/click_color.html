@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+
+<body>
+
+    <h2>Click or move the mouse pointer over this paragraph.</h2>
+
+</body>
+<script>
+    $(document).ready(function () {
+        $("h2").on({
+            mouseenter: function () {
+                $(this).css("background-color", "red");
+            },
+            mouseleave: function () {
+                $(this).css("background-color", "blue");
+            },
+            click: function () {
+                $(this).css("background-color", "yellow");
+            }
+        })
+    })
+</script>
+
+</html>

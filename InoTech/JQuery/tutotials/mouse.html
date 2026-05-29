@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+</head>
+
+<body>
+
+    <h1>Double click</h1>
+    <p id="p2">If you click on me, I will disappear.</p>
+    <p id="p1">Enter this paragraph.</p>
+    <p id="p3">Mouse down</p>
+    <p id="p4">Mouse up</p>
+    <p id="5">hover</p>
+
+</body>
+<script>
+
+    $(document).ready(function () {
+        $("#p1").mouseenter(function () {
+            alert("You eatered p1!")
+        })
+    })
+
+    $(document).ready(function () {
+        $("#p2").mouseleave(function () {
+            alert("You leave buy...!")
+        })
+    })
+
+    $(document).ready(function () {
+        $("#p3").mousedown(function () {
+            alert("your mousedown...!")
+        })
+    })
+
+    $(document).ready(function () {
+        $("#p4").mouseup(function () {
+            alert("your mouseup...!")
+        })
+    })
+
+    $(document).ready(function () {
+        $("#p5").hover(function () {
+            alert("You hover...!")
+        }, function () {
+            alert("Buy...!")
+        })
+    })
+
+</script>
+
+</html>

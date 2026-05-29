@@ -1,0 +1,1 @@
+E:\Study\Program\Flutter\Folder\student_card\build\app\intermediates\cxx\Debug\2f306t15\obj\arm64-v8a

@@ -1,0 +1,56 @@
+INFO 2026-02-24 12:02:43 (7478) 	 Started server process [22440]
+INFO 2026-02-24 12:02:43 (7479) 	 Waiting for application startup.
+INFO 2026-02-24 12:02:43 (7481) 	 Application startup complete.
+INFO 2026-02-24 12:03:09 (4141) 	 Started server process [28908]
+INFO 2026-02-24 12:03:09 (4141) 	 Waiting for application startup.
+INFO 2026-02-24 12:03:09 (4143) 	 Application startup complete.
+DEBUG 2026-02-24 12:03:13 (8360) 	 ==================== START LOGGER ====================
+INFO 2026-02-24 12:03:13 (8361) 	 [REQUEST]    : GET / | Query: {} | Body: 
+INFO 2026-02-24 12:03:13 (8361) 	 [RESPONSE]   : GET / | Status: 200
+INFO 2026-02-24 12:03:13 (8361) 	 [127.0.0.1:64012] - "GET /" 200 OK 2.52ms
+DEBUG 2026-02-24 12:03:13 (8362) 	 ==================== END LOGGER ====================
+
+DEBUG 2026-02-24 12:03:13 (8514) 	 Our custom http_exception_handler was called
+DEBUG 2026-02-24 12:03:13 (8514) 	 ==================== START LOGGER ====================
+INFO 2026-02-24 12:03:13 (8515) 	 [REQUEST]    : GET /favicon.ico | Query: {} | Body: 
+INFO 2026-02-24 12:03:13 (8515) 	 [RESPONSE]   : GET /favicon.ico | Status: 404
+INFO 2026-02-24 12:03:13 (8515) 	 [127.0.0.1:64012] - "GET /favicon.ico" 404 Not Found 3.91ms
+DEBUG 2026-02-24 12:03:13 (8515) 	 ==================== END LOGGER ====================
+
+DEBUG 2026-02-24 12:03:29 (23629) 	 Our custom http_exception_handler was called
+DEBUG 2026-02-24 12:03:29 (23630) 	 ==================== START LOGGER ====================
+INFO 2026-02-24 12:03:29 (23630) 	 [REQUEST]    : GET /.well-known/appspecific/com.chrome.devtools.json | Query: {} | Body: 
+INFO 2026-02-24 12:03:29 (23631) 	 [RESPONSE]   : GET /.well-known/appspecific/com.chrome.devtools.json | Status: 404
+INFO 2026-02-24 12:03:29 (23631) 	 [127.0.0.1:58723] - "GET /.well-known/appspecific/com.chrome.devtools.json" 404 Not Found 5.25ms
+DEBUG 2026-02-24 12:03:29 (23631) 	 ==================== END LOGGER ====================
+
+DEBUG 2026-02-24 12:03:36 (30827) 	 Our custom http_exception_handler was called
+DEBUG 2026-02-24 12:03:36 (30828) 	 ==================== START LOGGER ====================
+INFO 2026-02-24 12:03:36 (30829) 	 [REQUEST]    : GET /.well-known/appspecific/com.chrome.devtools.json | Query: {} | Body: 
+INFO 2026-02-24 12:03:36 (30829) 	 [RESPONSE]   : GET /.well-known/appspecific/com.chrome.devtools.json | Status: 404
+INFO 2026-02-24 12:03:36 (30829) 	 [127.0.0.1:65104] - "GET /.well-known/appspecific/com.chrome.devtools.json" 404 Not Found 6.10ms
+DEBUG 2026-02-24 12:03:36 (30829) 	 ==================== END LOGGER ====================
+
+DEBUG 2026-02-24 12:05:56 (170788) 	 Our custom http_exception_handler was called
+DEBUG 2026-02-24 12:05:56 (170789) 	 ==================== START LOGGER ====================
+INFO 2026-02-24 12:05:56 (170790) 	 [REQUEST]    : POST /api/v1/wb/teachers | Query: {} | Body: {
+  "item": {
+    "id": "string",
+    "fullname": "string",
+    "fullname_lc": "string",
+    "age": 18,
+    "address": "string",
+    "phone_number": "string",
+    "email": "string",
+    "password": "string",
+    "school_name": "string",
+    "school_address": "string",
+    "principal_id": "string",
+    "re_is_public": false
+  },
+  "sub_item": {}
+}
+INFO 2026-02-24 12:05:56 (170790) 	 [RESPONSE]   : POST /api/v1/wb/teachers | Status: 401
+INFO 2026-02-24 12:05:56 (170791) 	 [127.0.0.1:57774] - "POST /api/v1/wb/teachers" 401 Unauthorized 10.09ms
+DEBUG 2026-02-24 12:05:56 (170791) 	 ==================== END LOGGER ====================
+

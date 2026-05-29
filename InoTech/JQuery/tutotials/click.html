@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+</head>
+
+<body>
+
+    <h1>Double click</h1>
+    <p>If you click on me, I will disappear.</p>
+    <p id="p1">Enter this paragraph.</p>
+
+</body>
+<script>
+    // click
+    $(document).ready(function () {
+        $("p").click(function () {
+            $(this).hide();
+        });
+    });
+
+    // double
+    $(document).ready(function () {
+        $("h1").dblclick(function () {
+            $(this).hide()
+        })
+    })
+
+</script>
+
+</html>

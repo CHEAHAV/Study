@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Hello world...!</h1>
+    <button id="hide">Hide</button>
+    <button id="show">Show</button><br><br>
+    <button id="toggle">toggle play</button>
+    <p>This is a toggle play</p>
+    <p>This is a toggle play</p>
+</body>
+<script>
+    $(document).ready(function () {
+        $("#hide").click(function () {
+            $("h1").hide(500);
+        });
+        $("#show").click(function () {
+            $("h1").show(500);
+        });
+        $("#toggle").click(function () {
+            $("p").toggle(500);
+        })
+    })
+</script>
+
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+</head>
+<body>
+    <h1>Login</h1>
+    <form action="/token" method="post">
+        <label>Gmail: <input type="text" name="username"></label><br>
+        <label>Password: <input type="password" name="password"></label><br>
+        <button type="submit">Login</button>
+    </form>
+    <p>Note: After login, use the token in headers for API calls, but for web, assume redirect manually or use JS.</p>
+    <h2>Create Teacher</h2>
+    <form action="/teacher/create" method="post" enctype="multipart/form-data">
+        <label>Name: <input type="text" name="name"></label><br>
+        <label>Age: <input type="number" name="age"></label><br>
+        <label>Gmail: <input type="email" name="gmail"></label><br>
+        <label>Password: <input type="password" name="password"></label><br>
+        <label>Address: <input type="text" name="address"></label><br>
+        <label>Profile Picture: <input type="file" name="profile_picture"></label><br>
+        <button type="submit">Create Teacher</button>
+    </form>
+    <h2>Create Student</h2>
+    <form action="/student/create" method="post" enctype="multipart/form-data">
+        <label>Name: <input type="text" name="name"></label><br>
+        <label>Age: <input type="number" name="age"></label><br>
+        <label>Gmail: <input type="email" name="gmail"></label><br>
+        <label>Password: <input type="password" name="password"></label><br>
+        <label>Address: <input type="text" name="address"></label><br>
+        <label>Teacher ID: <input type="number" name="teacher_id"></label><br>
+        <label>Profile Picture: <input type="file" name="profile_picture"></label><br>
+        <button type="submit">Create Student</button>
+    </form>
+</body>
+</html>
